@@ -1,13 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { sitemapPaths, siteUrl } from '~/lib/site';
+import { getProgram } from '~/server/program.server';
 
-// Lists `sitemapPaths`. Pages built from data, like one per product, can be
-// added here by querying the database for their paths.
+/** The fixed pages, and 1 for each session and speaker in the database. */
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
-      GET: () => {
-        const urls = sitemapPaths
+      GET: async () => {
+        const { sessions, speakers } = await getProgram();
+        const urls = [
+          ...sitemapPaths,
+          ...sessions.filter((s) => s.kind !== 'break').map((s) => `/sessions/${s.id}`),
+          ...speakers.map((s) => `/speakers/${s.id}`)
+        ]
           .map((path) => `  <url><loc>${escapeXml(siteUrl(path))}</loc></url>`)
           .join('\n');
         return new Response(
@@ -19,11 +24,5 @@ export const Route = createFileRoute('/sitemap.xml')({
   }
 });
 
-function escapeXml(value: string) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
-}
+const escapeXml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

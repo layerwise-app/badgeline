@@ -1,25 +1,22 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router';
 
-export function NotFound({ children }: { children?: any }) {
+export function NotFound({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="space-y-2 p-2">
-      <div className="text-gray-600 dark:text-gray-400">
-        {children || <p>The page you are looking for does not exist.</p>}
+    <div className='dead on-pickle'>
+      <h1>Nothing grew here</h1>
+      <div>
+        {children ?? (
+          <p>This address has no page. The link may be old, or missing a letter.</p>
+        )}
+        <p className='row'>
+          <Link to='/' className='btn btn-solid'>
+            Go to the home page
+          </Link>
+          <Link to='/program' className='btn btn-line'>
+            See the program
+          </Link>
+        </p>
       </div>
-      <p className="flex items-center gap-2 flex-wrap">
-        <button
-          onClick={() => window.history.back()}
-          className="bg-emerald-500 text-white px-2 py-1 rounded-sm uppercase font-black text-sm"
-        >
-          Go back
-        </button>
-        <Link
-          to="/"
-          className="bg-cyan-600 text-white px-2 py-1 rounded-sm uppercase font-black text-sm"
-        >
-          Start Over
-        </Link>
-      </p>
     </div>
-  )
+  );
 }

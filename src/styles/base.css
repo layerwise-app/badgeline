@@ -1,0 +1,367 @@
+/* Type, buttons, fields, and the other small parts every page uses. */
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+.d {
+  font-family: var(--font-display);
+  font-weight: 1000;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.008em;
+  font-kerning: normal;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, var(--beet));
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--beet);
+  color: var(--milk);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.num {
+  white-space: nowrap;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Flat colors, each with the text color that reads on it. */
+.on-rye {
+  background: var(--rye);
+  color: var(--milk);
+  --focus: var(--mustard);
+}
+.on-beet {
+  background: var(--beet);
+  color: var(--milk);
+  --focus: var(--mustard);
+}
+.on-mustard {
+  background: var(--mustard);
+  color: var(--rye);
+}
+.on-pickle {
+  background: var(--pickle);
+  color: var(--rye);
+  --focus: var(--rye);
+}
+.on-milk {
+  background: var(--milk);
+  color: var(--rye);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 2px solid transparent;
+  font: 700 16px/1.2 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+.btn:active:not(:disabled) {
+  translate: 0 2px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn-solid {
+  background: var(--rye);
+  color: var(--milk);
+  border-color: var(--rye);
+}
+.btn-solid:hover:not(:disabled) {
+  background: var(--beet);
+  border-color: var(--beet);
+}
+.on-rye .btn-solid {
+  background: var(--milk);
+  color: var(--rye);
+  border-color: var(--milk);
+}
+.on-beet .btn-solid:hover:not(:disabled) {
+  background: var(--mustard);
+  color: var(--rye);
+  border-color: var(--mustard);
+}
+.on-rye .btn-solid:hover:not(:disabled) {
+  background: var(--mustard);
+  border-color: var(--mustard);
+}
+.btn-loud {
+  background: var(--beet);
+  color: var(--milk);
+  border-color: var(--beet);
+}
+.btn-loud:hover:not(:disabled) {
+  background: var(--rye);
+  border-color: var(--rye);
+}
+.btn-line {
+  border-color: currentcolor;
+  background: transparent;
+  color: inherit;
+}
+.btn-line:hover:not(:disabled) {
+  background: var(--rye);
+  color: var(--milk);
+  border-color: var(--rye);
+}
+.on-rye .btn-line:hover:not(:disabled),
+.on-beet .btn-line:hover:not(:disabled) {
+  background: var(--milk);
+  color: var(--rye);
+  border-color: var(--milk);
+}
+.btn-plain {
+  padding-inline: 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  background: none;
+  color: inherit;
+}
+.btn-plain:hover {
+  text-decoration-thickness: 4px;
+}
+.btn-small {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 15px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.field > label,
+.field > .label,
+legend {
+  font-weight: 700;
+  font-size: 16px;
+}
+.field small,
+.hint {
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid var(--rye);
+  background: var(--milk);
+  color: var(--rye);
+  font: 400 17px/1.4 var(--font-body);
+  border-radius: 0;
+  appearance: none;
+}
+textarea.input {
+  min-height: 140px;
+  resize: vertical;
+}
+select.input {
+  padding-right: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+  background-position:
+    right 21px center,
+    right 14px center;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+}
+.input-small {
+  min-height: 42px;
+  padding: 6px 12px;
+  font-size: 16px;
+}
+.input:focus-visible {
+  outline-offset: 0;
+}
+.input::placeholder {
+  color: color-mix(in srgb, var(--rye) 62%, var(--milk));
+}
+.input[aria-invalid='true'] {
+  border-color: var(--beet);
+  border-width: 4px;
+  padding: 8px 12px;
+}
+.error {
+  color: var(--beet);
+  font-weight: 700;
+  font-size: 15px;
+}
+.error::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  background: var(--beet);
+}
+.notice {
+  padding: 16px 18px;
+  border-left: 12px solid var(--beet);
+  background: color-mix(in srgb, var(--rye) 7%, var(--milk));
+  color: var(--rye);
+}
+
+/* Checkboxes and radios drawn like stamps. */
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tick input,
+.box {
+  appearance: none;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid currentcolor;
+  background: transparent;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.tick input[type='radio'] {
+  border-radius: 50%;
+}
+.tick input::before,
+.box::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: currentcolor;
+  scale: 0;
+  transition: scale 0.12s;
+}
+.tick input[type='radio']::before {
+  border-radius: 50%;
+}
+.tick input:checked::before,
+.box:checked::before {
+  scale: 1;
+}
+
+.dialog {
+  margin: auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 4px solid var(--rye);
+  background: var(--milk);
+  color: var(--rye);
+  overflow: auto;
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--rye) 72%, transparent);
+}
+.dialog-in {
+  padding: 22px 24px 24px;
+  display: grid;
+  gap: 18px;
+}
+.dialog-in > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+.dialog-in h2 {
+  font-size: 44px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  z-index: 100;
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* A black-and-white portrait printed on a flat color. */
+.duo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: block;
+}
+.duo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  mix-blend-mode: multiply;
+  display: block;
+}
+.duo.on-beet img,
+.duo.on-rye img {
+  mix-blend-mode: screen;
+}
+.duo.on-beet::after,
+.duo.on-rye::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

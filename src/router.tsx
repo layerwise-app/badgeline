@@ -3,6 +3,7 @@ import { createRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { routeTree } from './routeTree.gen'
 import { DefaultCatchBoundary } from './components/DefaultCatchBoundary'
+import { Loading } from './components/Loading'
 import { NotFound } from './components/NotFound'
 
 export function getRouter() {
@@ -12,6 +13,9 @@ export function getRouter() {
     routeTree,
     context: { queryClient },
     defaultPreload: 'intent',
+    scrollRestoration: true,
+    defaultPendingMs: 400,
+    defaultPendingComponent: () => <Loading />,
     defaultErrorComponent: DefaultCatchBoundary,
     defaultNotFoundComponent: () => <NotFound />,
   })

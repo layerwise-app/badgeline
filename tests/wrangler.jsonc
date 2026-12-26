@@ -1,0 +1,8 @@
+{
+  // Only for the tests: a D1 database that lives in memory.
+  "name": "badgeline-tests",
+  "compatibility_date": "2026-04-27",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tests", "database_id": "tests" }
+  ]
+}

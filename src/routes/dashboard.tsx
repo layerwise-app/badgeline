@@ -1,98 +1,32 @@
-import { createFileRoute, Link, redirect } from '@tanstack/react-router';
-import { Badge } from '~/components/ui/badge';
-import { Button } from '~/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '~/components/ui/card';
-import { getAuthSession } from '~/lib/auth.functions';
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import { signOut } from '~/lib/auth-client';
+import { whoAmI } from '~/lib/dashboard.functions';
+import { liveCall } from '~/lib/live';
+import { event } from '~/event.config';
+import { DashProvider } from '~/screens/dash';
+import { DashShell } from '~/screens/Shell';
+import { Loading } from '~/components/Loading';
 import { seo } from '~/utils/seo';
 
-const createdAtFormatter = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: '2-digit',
-  timeZone: 'UTC',
-  timeZoneName: 'short'
-});
-
+// This check only picks the page. Every server function checks the role again.
 export const Route = createFileRoute('/dashboard')({
   beforeLoad: async () => {
-    const session = await getAuthSession();
-    if (!session) {
-      throw redirect({ to: '/sign-in' });
-    }
-
-    return { user: session.user };
+    const actor = await whoAmI();
+    if (!actor) throw redirect({ to: '/sign-in' });
+    if (actor.role === 'door') throw redirect({ to: '/door' });
+    return { actor };
   },
-  head: () =>
-    seo({
-      title: 'Dashboard',
-      description: 'View your account information',
-      noindex: true
-    }),
-  component: DashboardPage
+  headers: () => ({ 'cache-control': 'private, no-store' }),
+  head: () => seo({ title: `Dashboard: ${event.name}`, noindex: true }),
+  pendingComponent: () => <Loading />,
+  component: function Dashboard() {
+    const { actor } = Route.useRouteContext();
+    return (
+      <DashProvider demo={false} role={actor.role} base='/dashboard' call={liveCall}>
+        <DashShell onSignOut={() => void signOut().finally(() => location.assign('/sign-in'))}>
+          <Outlet />
+        </DashShell>
+      </DashProvider>
+    );
+  }
 });
-
-function DashboardPage() {
-  const { user } = Route.useRouteContext();
-  const createdAt = createdAtFormatter.format(new Date(user.createdAt));
-
-  return (
-    <div className='min-h-[100dvh] bg-muted/30'>
-      <header className='border-b bg-background'>
-        <div className='container mx-auto flex h-16 items-center justify-between px-6 sm:px-8'>
-          <Link to='/' className='font-semibold tracking-tight'>
-            My App
-          </Link>
-          <Button variant='outline' asChild>
-            <Link to='/'>Back home</Link>
-          </Button>
-        </div>
-      </header>
-
-      <main className='container mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16'>
-        <div className='mb-8 space-y-2'>
-          <h1 className='text-3xl font-semibold tracking-tight'>
-            Your account
-          </h1>
-          <p className='text-muted-foreground'>
-            The profile connected to your current session.
-          </p>
-        </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{user.name}</CardTitle>
-            <CardDescription>Account information</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <dl className='grid gap-6 sm:grid-cols-2'>
-              <div className='space-y-1'>
-                <dt className='text-sm text-muted-foreground'>Email</dt>
-                <dd className='font-medium break-all'>{user.email}</dd>
-              </div>
-              <div className='space-y-1'>
-                <dt className='text-sm text-muted-foreground'>Email status</dt>
-                <dd>
-                  <Badge variant={user.emailVerified ? 'secondary' : 'outline'}>
-                    {user.emailVerified ? 'Verified' : 'Not verified'}
-                  </Badge>
-                </dd>
-              </div>
-              <div className='space-y-1 sm:col-span-2'>
-                <dt className='text-sm text-muted-foreground'>Registered</dt>
-                <dd className='font-medium'>{createdAt}</dd>
-              </div>
-            </dl>
-          </CardContent>
-        </Card>
-      </main>
-    </div>
-  );
-}

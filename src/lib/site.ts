@@ -1,5 +1,6 @@
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getRequestUrl } from '@tanstack/react-start/server';
+import { event } from '~/event.config';
 
 type Site = {
   name: string;
@@ -23,16 +24,28 @@ type Site = {
 
 /** What search engines and link previews read about this site. */
 export const site: Site = {
-  name: 'My App',
-  description: 'Built with Layerwise',
+  name: event.name,
+  description: event.description,
   url: '',
-  image: '',
-  imageAlt: '',
+  image: '/og/event.jpg',
+  imageAlt: `${event.name}: ${event.tagline}`,
   googleSiteVerification: ''
 };
 
-/** Public pages in `/sitemap.xml`. Add every page search engines should find. */
-export const sitemapPaths: string[] = ['/'];
+/**
+ * Fixed public pages in `/sitemap.xml`. Sessions and speakers are added from
+ * the database.
+ */
+export const sitemapPaths: string[] = [
+  '/',
+  '/program',
+  '/workshops',
+  '/venue',
+  '/access',
+  '/questions',
+  '/conduct',
+  '/register'
+];
 
 const requestOrigin = createIsomorphicFn()
   .server(() => getRequestUrl().origin)

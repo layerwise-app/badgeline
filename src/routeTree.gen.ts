@@ -8,233 +8,796 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root';
-import { Route as IndexRouteImport } from './routes/index';
-import { Route as DashboardRouteImport } from './routes/dashboard';
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password';
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt';
-import { Route as SignInRouteImport } from './routes/sign-in';
-import { Route as SignUpRouteImport } from './routes/sign-up';
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml';
-import { Route as SignInOtpRouteImport } from './routes/sign-in_.otp';
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$';
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as DoorRouteImport } from './routes/door'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteAccessRouteImport } from './routes/_site.access'
+import { Route as SiteConductRouteImport } from './routes/_site.conduct'
+import { Route as SiteProgramRouteImport } from './routes/_site.program'
+import { Route as SiteQuestionsRouteImport } from './routes/_site.questions'
+import { Route as SiteRegisterRouteImport } from './routes/_site.register'
+import { Route as SiteSignInRouteImport } from './routes/_site.sign-in'
+import { Route as SiteVenueRouteImport } from './routes/_site.venue'
+import { Route as SiteWorkshopsRouteImport } from './routes/_site.workshops'
+import { Route as CalendarFileRouteImport } from './routes/calendar.$file'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardBadgesRouteImport } from './routes/dashboard.badges'
+import { Route as DashboardMessagesRouteImport } from './routes/dashboard.messages'
+import { Route as DashboardPeopleRouteImport } from './routes/dashboard.people'
+import { Route as DashboardProgramRouteImport } from './routes/dashboard.program'
+import { Route as DashboardSetupRouteImport } from './routes/dashboard.setup'
+import { Route as DemoIndexRouteImport } from './routes/demo.index'
+import { Route as DemoBadgesRouteImport } from './routes/demo.badges'
+import { Route as DemoMessagesRouteImport } from './routes/demo.messages'
+import { Route as DemoPeopleRouteImport } from './routes/demo.people'
+import { Route as DemoProgramRouteImport } from './routes/demo.program'
+import { Route as DemoDoorRouteImport } from './routes/demo_.door'
+import { Route as SiteInviteTokenRouteImport } from './routes/_site.invite.$token'
+import { Route as SiteRegisterSentRouteImport } from './routes/_site.register_.sent'
+import { Route as SiteSessionsIdRouteImport } from './routes/_site.sessions.$id'
+import { Route as SiteSpeakersIdRouteImport } from './routes/_site.speakers.$id'
+import { Route as SiteTicketTokenRouteImport } from './routes/_site.ticket.$token'
+import { Route as SiteTicketsGroupRouteImport } from './routes/_site.tickets.$group'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport
-} as any);
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRouteImport
-} as any);
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoorRoute = DoorRouteImport.update({
+  id: '/door',
+  path: '/door',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
-  getParentRoute: () => rootRouteImport
-} as any);
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => rootRouteImport
-} as any);
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport
-} as any);
-const SignInOtpRoute = SignInOtpRouteImport.update({
-  id: '/sign-in_/otp',
-  path: '/sign-in/otp',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteAccessRoute = SiteAccessRouteImport.update({
+  id: '/access',
+  path: '/access',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteConductRoute = SiteConductRouteImport.update({
+  id: '/conduct',
+  path: '/conduct',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProgramRoute = SiteProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteQuestionsRoute = SiteQuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteRegisterRoute = SiteRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSignInRoute = SiteSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteVenueRoute = SiteVenueRouteImport.update({
+  id: '/venue',
+  path: '/venue',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteWorkshopsRoute = SiteWorkshopsRouteImport.update({
+  id: '/workshops',
+  path: '/workshops',
+  getParentRoute: () => SiteRoute,
+} as any)
+const CalendarFileRoute = CalendarFileRouteImport.update({
+  id: '/calendar/$file',
+  path: '/calendar/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardBadgesRoute = DashboardBadgesRouteImport.update({
+  id: '/badges',
+  path: '/badges',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardMessagesRoute = DashboardMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPeopleRoute = DashboardPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProgramRoute = DashboardProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSetupRoute = DashboardSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DemoIndexRoute = DemoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoBadgesRoute = DemoBadgesRouteImport.update({
+  id: '/badges',
+  path: '/badges',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoMessagesRoute = DemoMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoPeopleRoute = DemoPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoProgramRoute = DemoProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoDoorRoute = DemoDoorRouteImport.update({
+  id: '/demo_/door',
+  path: '/demo/door',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteInviteTokenRoute = SiteInviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteRegisterSentRoute = SiteRegisterSentRouteImport.update({
+  id: '/register_/sent',
+  path: '/register/sent',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSessionsIdRoute = SiteSessionsIdRouteImport.update({
+  id: '/sessions/$id',
+  path: '/sessions/$id',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSpeakersIdRoute = SiteSpeakersIdRouteImport.update({
+  id: '/speakers/$id',
+  path: '/speakers/$id',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTicketTokenRoute = SiteTicketTokenRouteImport.update({
+  id: '/ticket/$token',
+  path: '/ticket/$token',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTicketsGroupRoute = SiteTicketsGroupRouteImport.update({
+  id: '/tickets/$group',
+  path: '/tickets/$group',
+  getParentRoute: () => SiteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  '/': typeof SiteIndexRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/demo': typeof DemoRouteWithChildren
+  '/door': typeof DoorRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/access': typeof SiteAccessRoute
+  '/conduct': typeof SiteConductRoute
+  '/program': typeof SiteProgramRoute
+  '/questions': typeof SiteQuestionsRoute
+  '/register': typeof SiteRegisterRoute
+  '/sign-in': typeof SiteSignInRoute
+  '/venue': typeof SiteVenueRoute
+  '/workshops': typeof SiteWorkshopsRoute
+  '/calendar/$file': typeof CalendarFileRoute
+  '/dashboard/badges': typeof DashboardBadgesRoute
+  '/dashboard/messages': typeof DashboardMessagesRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/program': typeof DashboardProgramRoute
+  '/dashboard/setup': typeof DashboardSetupRoute
+  '/demo/badges': typeof DemoBadgesRoute
+  '/demo/messages': typeof DemoMessagesRoute
+  '/demo/people': typeof DemoPeopleRoute
+  '/demo/program': typeof DemoProgramRoute
+  '/demo/door': typeof DemoDoorRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/demo/': typeof DemoIndexRoute
+  '/invite/$token': typeof SiteInviteTokenRoute
+  '/register/sent': typeof SiteRegisterSentRoute
+  '/sessions/$id': typeof SiteSessionsIdRoute
+  '/speakers/$id': typeof SiteSpeakersIdRoute
+  '/ticket/$token': typeof SiteTicketTokenRoute
+  '/tickets/$group': typeof SiteTicketsGroupRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  '/door': typeof DoorRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/access': typeof SiteAccessRoute
+  '/conduct': typeof SiteConductRoute
+  '/program': typeof SiteProgramRoute
+  '/questions': typeof SiteQuestionsRoute
+  '/register': typeof SiteRegisterRoute
+  '/sign-in': typeof SiteSignInRoute
+  '/venue': typeof SiteVenueRoute
+  '/workshops': typeof SiteWorkshopsRoute
+  '/calendar/$file': typeof CalendarFileRoute
+  '/dashboard/badges': typeof DashboardBadgesRoute
+  '/dashboard/messages': typeof DashboardMessagesRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/program': typeof DashboardProgramRoute
+  '/dashboard/setup': typeof DashboardSetupRoute
+  '/demo/badges': typeof DemoBadgesRoute
+  '/demo/messages': typeof DemoMessagesRoute
+  '/demo/people': typeof DemoPeopleRoute
+  '/demo/program': typeof DemoProgramRoute
+  '/demo/door': typeof DemoDoorRoute
+  '/': typeof SiteIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/demo': typeof DemoIndexRoute
+  '/invite/$token': typeof SiteInviteTokenRoute
+  '/register/sent': typeof SiteRegisterSentRoute
+  '/sessions/$id': typeof SiteSessionsIdRoute
+  '/speakers/$id': typeof SiteSpeakersIdRoute
+  '/ticket/$token': typeof SiteTicketTokenRoute
+  '/tickets/$group': typeof SiteTicketsGroupRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in_/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  __root__: typeof rootRouteImport
+  '/_site': typeof SiteRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/demo': typeof DemoRouteWithChildren
+  '/door': typeof DoorRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_site/access': typeof SiteAccessRoute
+  '/_site/conduct': typeof SiteConductRoute
+  '/_site/program': typeof SiteProgramRoute
+  '/_site/questions': typeof SiteQuestionsRoute
+  '/_site/register': typeof SiteRegisterRoute
+  '/_site/sign-in': typeof SiteSignInRoute
+  '/_site/venue': typeof SiteVenueRoute
+  '/_site/workshops': typeof SiteWorkshopsRoute
+  '/calendar/$file': typeof CalendarFileRoute
+  '/dashboard/badges': typeof DashboardBadgesRoute
+  '/dashboard/messages': typeof DashboardMessagesRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/program': typeof DashboardProgramRoute
+  '/dashboard/setup': typeof DashboardSetupRoute
+  '/demo/badges': typeof DemoBadgesRoute
+  '/demo/messages': typeof DemoMessagesRoute
+  '/demo/people': typeof DemoPeopleRoute
+  '/demo/program': typeof DemoProgramRoute
+  '/demo_/door': typeof DemoDoorRoute
+  '/_site/': typeof SiteIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/demo/': typeof DemoIndexRoute
+  '/_site/invite/$token': typeof SiteInviteTokenRoute
+  '/_site/register_/sent': typeof SiteRegisterSentRoute
+  '/_site/sessions/$id': typeof SiteSessionsIdRoute
+  '/_site/speakers/$id': typeof SiteSpeakersIdRoute
+  '/_site/ticket/$token': typeof SiteTicketTokenRoute
+  '/_site/tickets/$group': typeof SiteTicketsGroupRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
+  fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/dashboard'
-    | '/forgot-password'
+    | '/demo'
+    | '/door'
     | '/robots.txt'
-    | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
-    | '/sign-in/otp'
-    | '/api/auth/$';
-  fileRoutesByTo: FileRoutesByTo;
+    | '/access'
+    | '/conduct'
+    | '/program'
+    | '/questions'
+    | '/register'
+    | '/sign-in'
+    | '/venue'
+    | '/workshops'
+    | '/calendar/$file'
+    | '/dashboard/badges'
+    | '/dashboard/messages'
+    | '/dashboard/people'
+    | '/dashboard/program'
+    | '/dashboard/setup'
+    | '/demo/badges'
+    | '/demo/messages'
+    | '/demo/people'
+    | '/demo/program'
+    | '/demo/door'
+    | '/dashboard/'
+    | '/demo/'
+    | '/invite/$token'
+    | '/register/sent'
+    | '/sessions/$id'
+    | '/speakers/$id'
+    | '/ticket/$token'
+    | '/tickets/$group'
+    | '/api/auth/$'
+  fileRoutesByTo: FileRoutesByTo
   to:
+    | '/door'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/access'
+    | '/conduct'
+    | '/program'
+    | '/questions'
+    | '/register'
+    | '/sign-in'
+    | '/venue'
+    | '/workshops'
+    | '/calendar/$file'
+    | '/dashboard/badges'
+    | '/dashboard/messages'
+    | '/dashboard/people'
+    | '/dashboard/program'
+    | '/dashboard/setup'
+    | '/demo/badges'
+    | '/demo/messages'
+    | '/demo/people'
+    | '/demo/program'
+    | '/demo/door'
     | '/'
     | '/dashboard'
-    | '/forgot-password'
-    | '/robots.txt'
-    | '/sign-in'
-    | '/sign-up'
-    | '/sitemap.xml'
-    | '/sign-in/otp'
-    | '/api/auth/$';
+    | '/demo'
+    | '/invite/$token'
+    | '/register/sent'
+    | '/sessions/$id'
+    | '/speakers/$id'
+    | '/ticket/$token'
+    | '/tickets/$group'
+    | '/api/auth/$'
   id:
     | '__root__'
-    | '/'
+    | '/_site'
     | '/dashboard'
-    | '/forgot-password'
+    | '/demo'
+    | '/door'
     | '/robots.txt'
-    | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
-    | '/sign-in_/otp'
-    | '/api/auth/$';
-  fileRoutesById: FileRoutesById;
+    | '/_site/access'
+    | '/_site/conduct'
+    | '/_site/program'
+    | '/_site/questions'
+    | '/_site/register'
+    | '/_site/sign-in'
+    | '/_site/venue'
+    | '/_site/workshops'
+    | '/calendar/$file'
+    | '/dashboard/badges'
+    | '/dashboard/messages'
+    | '/dashboard/people'
+    | '/dashboard/program'
+    | '/dashboard/setup'
+    | '/demo/badges'
+    | '/demo/messages'
+    | '/demo/people'
+    | '/demo/program'
+    | '/demo_/door'
+    | '/_site/'
+    | '/dashboard/'
+    | '/demo/'
+    | '/_site/invite/$token'
+    | '/_site/register_/sent'
+    | '/_site/sessions/$id'
+    | '/_site/speakers/$id'
+    | '/_site/ticket/$token'
+    | '/_site/tickets/$group'
+    | '/api/auth/$'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  DashboardRoute: typeof DashboardRoute;
-  ForgotPasswordRoute: typeof ForgotPasswordRoute;
-  RobotsDottxtRoute: typeof RobotsDottxtRoute;
-  SignInRoute: typeof SignInRoute;
-  SignUpRoute: typeof SignUpRoute;
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
-  SignInOtpRoute: typeof SignInOtpRoute;
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute;
+  SiteRoute: typeof SiteRouteWithChildren
+  DashboardRoute: typeof DashboardRouteWithChildren
+  DemoRoute: typeof DemoRouteWithChildren
+  DoorRoute: typeof DoorRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  CalendarFileRoute: typeof CalendarFileRoute
+  DemoDoorRoute: typeof DemoDoorRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/';
-      path: '/';
-      fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
-      id: '/dashboard';
-      path: '/dashboard';
-      fullPath: '/dashboard';
-      preLoaderRoute: typeof DashboardRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/forgot-password': {
-      id: '/forgot-password';
-      path: '/forgot-password';
-      fullPath: '/forgot-password';
-      preLoaderRoute: typeof ForgotPasswordRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/door': {
+      id: '/door'
+      path: '/door'
+      fullPath: '/door'
+      preLoaderRoute: typeof DoorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
-      id: '/robots.txt';
-      path: '/robots.txt';
-      fullPath: '/robots.txt';
-      preLoaderRoute: typeof RobotsDottxtRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/sign-in': {
-      id: '/sign-in';
-      path: '/sign-in';
-      fullPath: '/sign-in';
-      preLoaderRoute: typeof SignInRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/sign-up': {
-      id: '/sign-up';
-      path: '/sign-up';
-      fullPath: '/sign-up';
-      preLoaderRoute: typeof SignUpRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
-      id: '/sitemap.xml';
-      path: '/sitemap.xml';
-      fullPath: '/sitemap.xml';
-      preLoaderRoute: typeof SitemapDotxmlRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/sign-in_/otp': {
-      id: '/sign-in_/otp';
-      path: '/sign-in/otp';
-      fullPath: '/sign-in/otp';
-      preLoaderRoute: typeof SignInOtpRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site/': {
+      id: '/_site/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/access': {
+      id: '/_site/access'
+      path: '/access'
+      fullPath: '/access'
+      preLoaderRoute: typeof SiteAccessRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/conduct': {
+      id: '/_site/conduct'
+      path: '/conduct'
+      fullPath: '/conduct'
+      preLoaderRoute: typeof SiteConductRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/program': {
+      id: '/_site/program'
+      path: '/program'
+      fullPath: '/program'
+      preLoaderRoute: typeof SiteProgramRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/questions': {
+      id: '/_site/questions'
+      path: '/questions'
+      fullPath: '/questions'
+      preLoaderRoute: typeof SiteQuestionsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/register': {
+      id: '/_site/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof SiteRegisterRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/sign-in': {
+      id: '/_site/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SiteSignInRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/venue': {
+      id: '/_site/venue'
+      path: '/venue'
+      fullPath: '/venue'
+      preLoaderRoute: typeof SiteVenueRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/workshops': {
+      id: '/_site/workshops'
+      path: '/workshops'
+      fullPath: '/workshops'
+      preLoaderRoute: typeof SiteWorkshopsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/calendar/$file': {
+      id: '/calendar/$file'
+      path: '/calendar/$file'
+      fullPath: '/calendar/$file'
+      preLoaderRoute: typeof CalendarFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/badges': {
+      id: '/dashboard/badges'
+      path: '/badges'
+      fullPath: '/dashboard/badges'
+      preLoaderRoute: typeof DashboardBadgesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/messages': {
+      id: '/dashboard/messages'
+      path: '/messages'
+      fullPath: '/dashboard/messages'
+      preLoaderRoute: typeof DashboardMessagesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/people': {
+      id: '/dashboard/people'
+      path: '/people'
+      fullPath: '/dashboard/people'
+      preLoaderRoute: typeof DashboardPeopleRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/program': {
+      id: '/dashboard/program'
+      path: '/program'
+      fullPath: '/dashboard/program'
+      preLoaderRoute: typeof DashboardProgramRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/setup': {
+      id: '/dashboard/setup'
+      path: '/setup'
+      fullPath: '/dashboard/setup'
+      preLoaderRoute: typeof DashboardSetupRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/demo/': {
+      id: '/demo/'
+      path: '/'
+      fullPath: '/demo/'
+      preLoaderRoute: typeof DemoIndexRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/badges': {
+      id: '/demo/badges'
+      path: '/badges'
+      fullPath: '/demo/badges'
+      preLoaderRoute: typeof DemoBadgesRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/messages': {
+      id: '/demo/messages'
+      path: '/messages'
+      fullPath: '/demo/messages'
+      preLoaderRoute: typeof DemoMessagesRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/people': {
+      id: '/demo/people'
+      path: '/people'
+      fullPath: '/demo/people'
+      preLoaderRoute: typeof DemoPeopleRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/program': {
+      id: '/demo/program'
+      path: '/program'
+      fullPath: '/demo/program'
+      preLoaderRoute: typeof DemoProgramRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo_/door': {
+      id: '/demo_/door'
+      path: '/demo/door'
+      fullPath: '/demo/door'
+      preLoaderRoute: typeof DemoDoorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site/invite/$token': {
+      id: '/_site/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof SiteInviteTokenRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/register_/sent': {
+      id: '/_site/register_/sent'
+      path: '/register/sent'
+      fullPath: '/register/sent'
+      preLoaderRoute: typeof SiteRegisterSentRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/sessions/$id': {
+      id: '/_site/sessions/$id'
+      path: '/sessions/$id'
+      fullPath: '/sessions/$id'
+      preLoaderRoute: typeof SiteSessionsIdRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/speakers/$id': {
+      id: '/_site/speakers/$id'
+      path: '/speakers/$id'
+      fullPath: '/speakers/$id'
+      preLoaderRoute: typeof SiteSpeakersIdRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/ticket/$token': {
+      id: '/_site/ticket/$token'
+      path: '/ticket/$token'
+      fullPath: '/ticket/$token'
+      preLoaderRoute: typeof SiteTicketTokenRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/tickets/$group': {
+      id: '/_site/tickets/$group'
+      path: '/tickets/$group'
+      fullPath: '/tickets/$group'
+      preLoaderRoute: typeof SiteTicketsGroupRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/api/auth/$': {
-      id: '/api/auth/$';
-      path: '/api/auth/$';
-      fullPath: '/api/auth/$';
-      preLoaderRoute: typeof ApiAuthSplatRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface SiteRouteChildren {
+  SiteAccessRoute: typeof SiteAccessRoute
+  SiteConductRoute: typeof SiteConductRoute
+  SiteProgramRoute: typeof SiteProgramRoute
+  SiteQuestionsRoute: typeof SiteQuestionsRoute
+  SiteRegisterRoute: typeof SiteRegisterRoute
+  SiteSignInRoute: typeof SiteSignInRoute
+  SiteVenueRoute: typeof SiteVenueRoute
+  SiteWorkshopsRoute: typeof SiteWorkshopsRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteInviteTokenRoute: typeof SiteInviteTokenRoute
+  SiteRegisterSentRoute: typeof SiteRegisterSentRoute
+  SiteSessionsIdRoute: typeof SiteSessionsIdRoute
+  SiteSpeakersIdRoute: typeof SiteSpeakersIdRoute
+  SiteTicketTokenRoute: typeof SiteTicketTokenRoute
+  SiteTicketsGroupRoute: typeof SiteTicketsGroupRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteAccessRoute: SiteAccessRoute,
+  SiteConductRoute: SiteConductRoute,
+  SiteProgramRoute: SiteProgramRoute,
+  SiteQuestionsRoute: SiteQuestionsRoute,
+  SiteRegisterRoute: SiteRegisterRoute,
+  SiteSignInRoute: SiteSignInRoute,
+  SiteVenueRoute: SiteVenueRoute,
+  SiteWorkshopsRoute: SiteWorkshopsRoute,
+  SiteIndexRoute: SiteIndexRoute,
+  SiteInviteTokenRoute: SiteInviteTokenRoute,
+  SiteRegisterSentRoute: SiteRegisterSentRoute,
+  SiteSessionsIdRoute: SiteSessionsIdRoute,
+  SiteSpeakersIdRoute: SiteSpeakersIdRoute,
+  SiteTicketTokenRoute: SiteTicketTokenRoute,
+  SiteTicketsGroupRoute: SiteTicketsGroupRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
+interface DashboardRouteChildren {
+  DashboardBadgesRoute: typeof DashboardBadgesRoute
+  DashboardMessagesRoute: typeof DashboardMessagesRoute
+  DashboardPeopleRoute: typeof DashboardPeopleRoute
+  DashboardProgramRoute: typeof DashboardProgramRoute
+  DashboardSetupRoute: typeof DashboardSetupRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardBadgesRoute: DashboardBadgesRoute,
+  DashboardMessagesRoute: DashboardMessagesRoute,
+  DashboardPeopleRoute: DashboardPeopleRoute,
+  DashboardProgramRoute: DashboardProgramRoute,
+  DashboardSetupRoute: DashboardSetupRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
+interface DemoRouteChildren {
+  DemoBadgesRoute: typeof DemoBadgesRoute
+  DemoMessagesRoute: typeof DemoMessagesRoute
+  DemoPeopleRoute: typeof DemoPeopleRoute
+  DemoProgramRoute: typeof DemoProgramRoute
+  DemoIndexRoute: typeof DemoIndexRoute
+}
+
+const DemoRouteChildren: DemoRouteChildren = {
+  DemoBadgesRoute: DemoBadgesRoute,
+  DemoMessagesRoute: DemoMessagesRoute,
+  DemoPeopleRoute: DemoPeopleRoute,
+  DemoProgramRoute: DemoProgramRoute,
+  DemoIndexRoute: DemoIndexRoute,
+}
+
+const DemoRouteWithChildren = DemoRoute._addFileChildren(DemoRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DashboardRoute: DashboardRoute,
-  ForgotPasswordRoute: ForgotPasswordRoute,
+  SiteRoute: SiteRouteWithChildren,
+  DashboardRoute: DashboardRouteWithChildren,
+  DemoRoute: DemoRouteWithChildren,
+  DoorRoute: DoorRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
-  SignInRoute: SignInRoute,
-  SignUpRoute: SignUpRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SignInOtpRoute: SignInOtpRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute
-};
+  CalendarFileRoute: CalendarFileRoute,
+  DemoDoorRoute: DemoDoorRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from './router.tsx';
-import type { createStart } from '@tanstack/react-start';
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
-    ssr: true;
-    router: Awaited<ReturnType<typeof getRouter>>;
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
   }
 }
