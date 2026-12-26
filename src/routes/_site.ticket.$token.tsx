@@ -16,7 +16,7 @@ import {
   returnSeat,
   updateTicket
 } from '~/lib/public.functions';
-import { clockRange, eventDates } from '~/lib/time';
+import { clockRange, eventDates, eventStart } from '~/lib/time';
 import { useMounted } from '~/lib/use-now';
 import { programQuery, siteQuery } from '~/lib/use-program';
 import { cn } from '~/lib/utils';
@@ -80,7 +80,7 @@ export const Route = createFileRoute('/_site/ticket/$token')({
   }),
   head: () => {
     const base = seo({ title: `Your ticket: ${event.name}`, noindex: true });
-    return { ...base, meta: [...base.meta, { name: 'referrer', content: 'no-referrer' }] };
+    return { ...base, meta: [...base.meta, { name: 'referrer', content: 'same-origin' }] };
   },
   component: TicketPage
 });
@@ -92,6 +92,14 @@ function TicketPage() {
   const { data: site } = useSuspenseQuery(siteQuery);
   const [kept, setKept] = useState<boolean | null>(null);
   const [online, setOnline] = useState(true);
+  // “Saved” belongs to the change, not to the page: the address loses it, so a
+  // reload doesn't say it again. The router isn't told, and keeps showing it.
+  useEffect(() => {
+    const url = new URL(location.href);
+    for (const key of ['new', 'done']) url.searchParams.delete(key);
+    if (url.href !== location.href)
+      History.prototype.replaceState.call(history, history.state, '', url);
+  }, []);
   useEffect(() => {
     void keepOffline().then(setKept);
     const update = () => setOnline(navigator.onLine);
@@ -122,6 +130,8 @@ function TicketPage() {
       </div>
     );
 
+  // A hyphen is a place to break too.
+  const words = t.name.split(/\s+|(?<=-)(?=\S)/);
   const canChange = !site.archive;
   const back = t.sessions.find((s) => s.id === search.back && s.state !== 'going');
   const say = {
@@ -175,8 +185,11 @@ function TicketPage() {
             <br />
             {eventDates}, {event.venue.city}
           </p>
-          <h1 aria-label={t.name}>
-            {t.name.split(' ').map((word, i) => (
+          <h1
+            aria-label={t.name}
+            style={{ '--letters': Math.max(...words.map((w) => w.length)) } as React.CSSProperties}
+          >
+            {words.map((word, i) => (
               <span key={i}>{word}</span>
             ))}
           </h1>
@@ -233,7 +246,7 @@ function TicketPage() {
         <section className='ticket-list'>
           <header>
             <h2>Your sessions</h2>
-            <ZoneNote at={t.sessions[0]?.startsAt ?? Date.UTC(2027, 4, 14, 14)} />
+            <ZoneNote at={t.sessions[0]?.startsAt ?? eventStart} />
           </header>
           {t.sessions.length === 0 && (
             <p className='ticket-none'>

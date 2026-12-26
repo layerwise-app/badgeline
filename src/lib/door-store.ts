@@ -175,9 +175,9 @@ export function createDoor(
       save();
       return verdict;
     },
-    /** Takes back the last scan of this phone that still counts. */
-    undo() {
-      const last = state.mine.findLast((s) => !s.undone);
+    /** Takes back the last scan of this phone that still counts, or that of 1 person. */
+    undo(person?: string) {
+      const last = state.mine.findLast((s) => !s.undone && (!person || s.registrationId === person));
       if (!last) return null;
       set({
         mine: state.mine.map((s) => (s === last ? { ...s, undone: true } : s)),

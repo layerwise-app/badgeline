@@ -75,6 +75,23 @@
   padding: 11px var(--edge);
   border-bottom: var(--rule) solid var(--rye);
 }
+.sample-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 28px;
+  padding: 12px var(--edge);
+  border-bottom: var(--rule) solid var(--rye);
+}
+.sample-bar p {
+  max-width: 46em;
+}
+.sample-bar .btn-loud {
+  background: var(--milk);
+  border-color: var(--milk);
+  color: var(--rye);
+}
 .dash-head {
   display: flex;
   flex-wrap: wrap;
@@ -479,6 +496,30 @@ summary {
 .ed-block strong {
   font-size: 16px;
 }
+/* Sessions at the same time in 1 room share the column. */
+.ed-split {
+  left: calc(60px + (var(--col) + var(--lane) / var(--of)) * var(--w));
+  width: calc(var(--w) / var(--of));
+  padding-inline: 8px;
+}
+.ed-split .ed-time {
+  white-space: normal;
+  margin-right: 24px;
+}
+.ed-split strong {
+  font-size: 15px;
+  line-height: 1.1;
+  hyphens: auto;
+}
+.ed-block.ed-split.is-short {
+  flex-direction: column;
+  gap: 0;
+}
+/* The title needs the space. The outline and the line above the sheet warn. */
+.ed-split .ed-flag,
+.ed-split .ed-n {
+  display: none;
+}
 .ed-block.is-short {
   flex-direction: row;
   gap: 10px;
@@ -506,6 +547,12 @@ summary {
 }
 .on-beet.ed-block.is-bad {
   outline-color: var(--rye);
+}
+.ed-block.ed-split.is-bad {
+  outline-offset: -5px;
+}
+.ed-split.on-beet.is-bad {
+  outline-color: var(--mustard);
 }
 .ed-flag {
   position: absolute;
@@ -617,22 +664,19 @@ summary {
   padding: 7mm;
 }
 .badge-full header {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
+  display: grid;
+  gap: 2.5mm;
+  width: 36mm;
 }
 .badge-full header strong {
   font-size: 8.4mm;
 }
-.badge-full header span {
-  text-align: right;
-}
 .badge-full img {
   position: absolute;
-  width: 76mm;
-  height: 76mm;
-  right: 5mm;
-  top: 20mm;
+  width: 52mm;
+  height: 52mm;
+  right: 7mm;
+  top: 7mm;
   border: 0.6mm solid var(--rye);
   border-radius: 50%;
 }
@@ -909,9 +953,15 @@ summary {
   border: var(--rule) solid var(--rye);
   cursor: pointer;
 }
+.door-days button {
+  gap: 12px;
+}
 .door-days strong {
-  font-size: 76px;
+  font-size: clamp(56px, 18vw, 76px);
   line-height: 0.7;
+}
+.door-days span {
+  white-space: nowrap;
 }
 .door-lists button {
   width: 100%;
@@ -1290,6 +1340,7 @@ summary {
   .no-print,
   .rail,
   .demo-bar,
+  .sample-bar,
   .say {
     display: none !important;
   }

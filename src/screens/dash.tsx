@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { Button } from '~/components/ui/button';
 import { createContext, use, useCallback, useRef, useState, type ReactNode } from 'react';
 import type { OpInput, OpName, OpOutput } from '~/server/dashboard.server';
 import type { Role } from '~/server/team.server';
@@ -96,5 +97,24 @@ export function Head({ title, children }: { title: string; children?: ReactNode 
       <h1>{title}</h1>
       {children && <div className='row'>{children}</div>}
     </header>
+  );
+}
+
+/** Asks 1 time before something that can't be taken back. */
+export function Confirm({ label, yes, onYes }: { label: string; yes: string; onYes: () => void }) {
+  const [sure, setSure] = useState(false);
+  return sure ? (
+    <span className='row'>
+      <Button className='btn-small' look='loud' onClick={() => { setSure(false); onYes(); }}>
+        {yes}
+      </Button>
+      <Button className='btn-small' look='plain' onClick={() => setSure(false)}>
+        No
+      </Button>
+    </span>
+  ) : (
+    <Button className='btn-small' look='line' onClick={() => setSure(true)}>
+      {label}
+    </Button>
   );
 }

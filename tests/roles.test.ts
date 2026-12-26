@@ -20,7 +20,7 @@ afterAll(close);
 describe('roles', () => {
   const allowed: Record<string, OpName[]> = {
     door: ['door.choices', 'door.list', 'door.sync'],
-    owner: ['team.list', 'team.invite', 'team.revoke', 'team.remove', 'setup.set', 'setup.removeSamples', 'setup.reloadProgram', 'setup.clearCheckIns']
+    owner: ['team.list', 'team.invite', 'team.revoke', 'team.remove', 'setup.set', 'setup.reloadProgram', 'setup.clearCheckIns']
   };
   const names = Object.keys(ops) as OpName[];
 

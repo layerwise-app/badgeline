@@ -296,7 +296,7 @@
   .jar {
     height: calc(100svh - 56px);
     min-height: 600px;
-    --size: calc((100vw - 32px - 40px) / var(--letters) * 3.95);
+    --size: calc((100vw - 32px - 40px) / var(--letters) * 3.85);
   }
   .jar-words {
     translate: 0 calc(var(--surface) - var(--size) * 0.3);

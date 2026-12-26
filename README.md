@@ -12,12 +12,12 @@ The sample event is Ferment 2027, a made-up 2-day conference about bread, cheese
 - **Registration**: 3 short steps, up to 5 people in 1 group, waiting lists for workshops and for the event. It works without JavaScript.
 - **The ticket**: a private link, a code for the door, calendar files, and a drawing grown from the name and the sessions. It opens offline after the first visit.
 - **The dashboard** at `/dashboard`: overview, people, program editor, badges, messages, team, and setup.
-- **The door** at `/door`: camera, search by name, 4 clear results, and a list that stays on the phone.
+- **The door** at `/door`: camera, search by name, 4 clear results, and a list that stays on the phone. The camera reads the next ticket while a result is open.
 - **The sample dashboard** at `/demo`: the same screens with made-up people. It never writes to the server.
 
 ## Make it your own event
 
-1. **Edit `src/event.config.ts`.** It holds the name, dates, time zone, venue, rooms, colors, fonts, capacity, ticket types, form questions, doors, and the parts that are on. Replace `owners` with your own email address, and set `parts.samplePeople` to `false`.
+1. **Edit `src/event.config.ts`.** It holds the name, dates, time zone, venue, rooms, colors, fonts, capacity, ticket types, form questions, doors, and the parts that are on. Replace `owners` with your own email address, and set `parts.samplePeople` to `false`. If 312 made-up people are in your database already, press **Remove the made-up people** in the bar at the top of the dashboard. Real registrations stay.
 2. **Edit the program** in `src/content/`: `sessions.ts`, `speakers.ts`, and `questions.ts`. The texts of the venue, access, and conduct pages are in `src/routes/_site.venue.tsx`, `_site.access.tsx`, and `_site.conduct.tsx`.
 3. **Load the program into the database.** The files fill an empty database once. After that, sign in as an owner, open **Team and setup**, and press **Load the files**. Registrations stay. Changes made in the program editor are overwritten.
 4. **Make the share pictures** with `pnpm share-pictures`. It needs Google Chrome.

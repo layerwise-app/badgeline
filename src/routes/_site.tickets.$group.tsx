@@ -29,7 +29,7 @@ function Group() {
         {tickets.map((t) => (
           <li key={t.token}>
             <Link to='/ticket/$token' params={{ token: t.token }} reloadDocument>
-              <Culture name={t.name} sessions={[]} still />
+              <Culture name={t.name} sessions={t.sessions} still />
               <strong className='d'>{t.name}</strong>
               <span>
                 {t.status === 'confirmed' ? 'Open the ticket' : t.status === 'waiting' ? 'On the waiting list' : 'Canceled'}

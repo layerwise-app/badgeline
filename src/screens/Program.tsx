@@ -4,7 +4,7 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { event } from '~/event.config';
 import { dayFor, plural, roomColor, roomName } from '~/lib/labels';
-import { minutes, programProblems } from '~/lib/program';
+import { lanes, minutes, programProblems } from '~/lib/program';
 import { clock, clockRange, localDate, localTime, longDate, minuteOfDay, toUtc } from '~/lib/time';
 import { cn } from '~/lib/utils';
 import type { ProgramRow, SessionEdit } from '~/server/dashboard.server';
@@ -216,6 +216,7 @@ function Sheet({
   const [held, setHeld] = useState<readonly [number, number] | null>(null);
   const [from, until] = held ?? now;
   const rooms = event.rooms;
+  const places = lanes(list);
   const colOf = (room: string) => Math.max(0, rooms.findIndex((r) => r.id === room));
 
   // A finger that starts on a session can still scroll the page: a drag with
@@ -308,6 +309,7 @@ function Sheet({
         ))}
         {list.map((s) => {
           const length = minutes(s);
+          const { lane, of } = places.get(s.id)!;
           return (
             <div
               key={s.id}
@@ -319,13 +321,16 @@ function Sheet({
                 s.kind === 'break' ? 'ed-break' : `on-${s.kind === 'dinner' ? 'beet' : roomColor(s.room)}`,
                 bad.has(s.id) && 'is-bad',
                 active === s.id && 'is-held',
-                length < 40 && 'is-short'
+                length < 40 && 'is-short',
+                of > 1 && 'ed-split'
               )}
               style={
                 {
                   top: ((minuteOfDay(s.startsAt) - from) / 5) * ROW,
                   height: (length / 5) * ROW,
-                  '--col': colOf(s.room)
+                  '--col': colOf(s.room),
+                  '--lane': lane,
+                  '--of': of
                 } as React.CSSProperties
               }
               onPointerDown={(e) => start(e, s, false)}

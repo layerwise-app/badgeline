@@ -15,6 +15,7 @@ import {
 import {
   clashesWith,
   clashPairs,
+  lanes,
   minutes,
   otherTimes,
   type SessionCard
@@ -46,8 +47,16 @@ export function matches(s: SessionCard, f: ProgramSearch) {
   return true;
 }
 
-/** Rooms that get a column: everything but the yard, whose rows run across. */
-const columns = event.rooms.filter((r) => r.kind !== 'yard');
+/**
+ * Rooms that get a column. The yard's breaks run across, so it only gets one
+ * when a session is held there.
+ */
+export const stageRooms = (sessions: SessionCard[]): RoomConfig[] =>
+  event.rooms.filter(
+    (r) =>
+      r.kind !== 'yard' ||
+      sessions.some((s) => s.room === r.id && s.kind !== 'break' && s.kind !== 'dinner')
+  );
 
 /** 1 day of the sheet: times run down, stages run across, height is length. */
 export function DaySheet({
@@ -75,6 +84,8 @@ export function DaySheet({
   const late = list.filter((s) => s.kind === 'dinner');
   const daytime = list.filter((s) => s.kind !== 'dinner');
   const until = Math.max(...daytime.map((s) => minuteOfDay(s.startsAt) + minutes(s)));
+  const columns = stageRooms(sessions);
+  const side = lanes(daytime);
   const line = (at: number) => Math.round((minuteOfDay(at) - from) / 5) + 2;
   const hours = Array.from(
     { length: Math.floor((until - from) / 30) + 1 },
@@ -134,10 +145,13 @@ export function DaySheet({
           const col = columns.findIndex((r) => r.id === s.room);
           const style = {
             gridRow: `${line(s.startsAt)} / ${line(s.endsAt)}`,
-            '--col': col < 0 ? undefined : col + 2
+            '--col': col < 0 ? undefined : col + 2,
+            '--lane': side.get(s.id)!.lane,
+            '--of': side.get(s.id)!.of
           } as React.CSSProperties;
+          const split = side.get(s.id)!.of > 1;
           return s.kind === 'break' ? (
-            <div key={s.id} className='sheet-break' style={style}>
+            <div key={s.id} className={cn('sheet-break', split && 'block-split')} style={style}>
               <strong>{s.title}</strong>
               <span>
                 {clockRange(s.startsAt, s.endsAt)}, {roomName(s.room)}
@@ -156,6 +170,7 @@ export function DaySheet({
               dim={active && !matches(s, filter)}
               hidden={active ? !matches(s, filter) : s.room !== stage}
               listed={active}
+              split={split}
             />
           );
         })}
@@ -184,7 +199,8 @@ function Block({
   dim,
   hidden,
   listed,
-  wide
+  wide,
+  split
 }: {
   s: SessionCard;
   style?: React.CSSProperties;
@@ -194,6 +210,8 @@ function Block({
   hidden: boolean;
   listed: boolean;
   wide?: boolean;
+  /** Shares the column with another session at the same time. */
+  split?: boolean;
 }) {
   const length = minutes(s);
   return (
@@ -207,6 +225,7 @@ function Block({
         hidden && 'off-phone',
         listed && 'block-listed',
         wide && 'block-wide',
+        split && 'block-split',
         length <= 45 && 'block-short'
       )}
       style={style}
@@ -384,5 +403,4 @@ function Clash({
   );
 }
 
-export const stageRooms: RoomConfig[] = columns;
 export { levels, topics };

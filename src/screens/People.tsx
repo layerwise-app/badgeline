@@ -356,7 +356,7 @@ function PersonForm({
         )}
       </div>
       {p.sample && p.status !== 'canceled' && (
-        <p className='hint'>A made-up person. No email goes out to them.</p>
+        <p className='hint'>A made-up person. No email goes out to them, and they leave with the other sample people. Give them a real email address to keep them.</p>
       )}
       {p.status !== 'canceled' && (
         <details open={moved}>

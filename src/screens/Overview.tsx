@@ -8,7 +8,7 @@ import { Head, useDash, useOp } from './dash';
 
 export function Overview() {
   const { base } = useDash();
-  const { people, program, outbox, settings, at } = useOp('overview.get');
+  const { people, program, outbox, at } = useOp('overview.get');
   const live = people.filter((p) => p.status === 'confirmed');
   const waiting = people.filter((p) => p.status === 'waiting');
   const canceled = people.filter((p) => p.status === 'canceled');
@@ -46,12 +46,6 @@ export function Overview() {
       text: `${plural(late.length, 'badge')} ${late.length === 1 ? 'isn’t' : 'aren’t'} printed yet.`,
       to: '/badges',
       go: 'Print the late ones'
-    });
-  if (settings.samples)
-    todo.push({
-      text: 'The dashboard is filled with made-up people. An owner can remove them.',
-      to: '/setup',
-      go: 'Team and setup'
     });
 
   return (

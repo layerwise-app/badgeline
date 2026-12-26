@@ -31,6 +31,7 @@ import {
 import {
   addPeople,
   cancelById,
+  freeSampleAddress,
   mailChange,
   moveUpEvent,
   moveUpWorkshop,
@@ -311,7 +312,7 @@ async function readCsv(csv: string) {
       await db
         .select({ email: registration.email })
         .from(registration)
-        .where(and(isNull(registration.shadowOf), sql`status <> 'canceled'`))
+        .where(and(isNull(registration.shadowOf), eq(registration.sample, false), sql`status <> 'canceled'`))
     ).map((r) => r.email)
   );
   const options = (id: 'diet' | 'access', cell: string) => {
@@ -384,10 +385,14 @@ export const ops = {
       const [problem] = Object.values(personErrors(p, true));
       if (problem) return { ok: false, error: problem };
       const own = row.email !== null || p.email !== row.contactEmail;
+      const moved = p.email !== row.contactEmail;
       try {
+        if (moved) await freeSampleAddress(p.email);
         await db
           .update(registration)
           .set({
+            // With an address of their own, a made-up person is a real one.
+            ...(moved && { sample: false }),
             name: p.name,
             badgeName: p.badgeName,
             email: own ? p.email : null,
@@ -731,7 +736,13 @@ export const ops = {
       on conflict (key) do update set value = excluded.value`);
     return { ok: true };
   }),
-  'setup.removeSamples': ownerWrite(async (_: Record<string, never>, call) => {
+  /** How many made-up people are still in the dashboard. */
+  'setup.samples': read(async () => {
+    const [row] = await db.all<{ n: number }>(sql`select count(*) as n from registration where sample = 1`);
+    return { people: row?.n ?? 0 };
+  }),
+  /** Removes made-up people only. Whoever really registered can move up. */
+  'setup.removeSamples': write(async (_: Record<string, never>, call) => {
     await removeSamplePeople();
     await moveUpEvent(call.origin);
     for (const s of await programRows())

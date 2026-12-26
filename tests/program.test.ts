@@ -6,7 +6,7 @@ import { samplePeople, DEMO_NOW } from '~/content/sample-people';
 import { event } from '~/event.config';
 import { parseCsv, toCsv } from '~/lib/csv';
 import { culture } from '~/lib/culture';
-import { clashesWith, otherTimes, programProblems } from '~/lib/program';
+import { clashesWith, lanes, otherTimes, programProblems } from '~/lib/program';
 import { clock as clockText, clockRange, localDate, toUtc, visitorZoneNote, zoneOffset } from '~/lib/time';
 import { runOp } from '~/server/dashboard.server';
 import { getProgram } from '~/server/program.server';
@@ -132,9 +132,39 @@ test('the same name and choices always grow the same culture', () => {
   expect(culture('zoe muller', [...a].reverse())).toEqual(drawing);
   expect(culture('Zoë Müller', a.slice(0, 1))).not.toEqual(drawing);
   expect(culture('Zoe Mueller', a)).not.toEqual(drawing);
-  // Growing keeps what is there: 1 more session never moves another.
+  // Growing keeps what is there: neither a session nor another letter moves the
+  // threads and dots of the name.
+  const name = (c: typeof drawing) =>
+    c.marks.filter((m) => /^(thread|dot)\d/.test(m.id)).map(({ id, at, threads }) => ({ id, at, threads }));
   const more = culture('Zoë Müller', [...a, { id: 'three', topic: 'cheese' }]);
-  for (const mark of drawing.marks) expect(more.marks).toContainEqual(mark);
+  expect(name(more)).toEqual(name(drawing));
+  const longer = culture('Zoë Müllerin', a);
+  for (const mark of name(drawing)) expect(name(longer)).toContainEqual(mark);
+});
+
+test('every culture fills its dish and stays inside it, with or without sessions', () => {
+  const people = samplePeople(sessions, DEMO_NOW);
+  const topics = new Map(sessions.map((s) => [s.id, s.topic]));
+  const names = [...people.map((p) => p.name), 'Bo Li', 'Maximiliana Fotheringay-Vandersteen'];
+  for (const [i, name] of names.entries()) {
+    const chosen = (people[i]?.choices ?? []).map((c) => ({
+      id: c.session,
+      topic: topics.get(c.session)
+    }));
+    for (const picks of [[], chosen]) {
+      const spots = culture(name, picks).marks.flatMap((m) => m.shapes);
+      for (const s of spots) {
+        expect(Math.hypot(s.x - 500, s.y - 500) + s.r + s.ring / 2).toBeLessThanOrEqual(498);
+      }
+      // Something grows far from the middle in each eighth of the dish.
+      const eighths = new Set(
+        spots
+          .filter((s) => Math.hypot(s.x - 500, s.y - 500) > 280)
+          .map((s) => Math.floor(((Math.atan2(s.y - 500, s.x - 500) + Math.PI) / Math.PI) * 4) % 8)
+      );
+      expect(eighths.size, `${name}, ${picks.length} sessions`).toBe(8);
+    }
+  }
 });
 
 test('312 sample registrations, always the same, with full workshops', async () => {
@@ -161,4 +191,23 @@ test('312 sample registrations, always the same, with full workshops', async () 
   expect(stored).toHaveLength(312);
   await runOp('messages.send', { audience: 'all', subject: 'Hello', body: 'Hello' }, actor('owner'), ORIGIN, true);
   expect(inbox).toHaveLength(0);
+});
+
+test('sessions that overlap in 1 room get lanes, and all others keep the full width', () => {
+  const at = (id: string, room: string, startsAt: number, endsAt: number) => ({ id, room, startsAt, endsAt });
+  const side = lanes([
+    at('long', 'beamhouse', 0, 60),
+    at('late', 'beamhouse', 40, 80),
+    at('third', 'beamhouse', 60, 90),
+    at('after', 'beamhouse', 90, 120),
+    at('else', 'cellar', 0, 60)
+  ]);
+  expect(Object.fromEntries(side)).toEqual({
+    long: { lane: 0, of: 2 },
+    late: { lane: 1, of: 2 },
+    // The first lane is free again when the long one ends.
+    third: { lane: 0, of: 2 },
+    after: { lane: 0, of: 1 },
+    else: { lane: 0, of: 1 }
+  });
 });

@@ -4,6 +4,7 @@ import type { OpName } from '~/server/dashboard.server';
 
 const reads: OpName[] = [
   'overview.get',
+  'setup.samples',
   'people.list',
   'people.export',
   'program.get',

@@ -21,7 +21,7 @@ export async function sharePictureOf(
   const image = new Image();
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(cultureSvg(c, colors))}`;
   await image.decode();
-  g.drawImage(image, 200, 40, 940, 940);
+  g.drawImage(image, 150, 124, 780, 780);
 
   const display = (size: number) => `1000 ${size}px "${fonts.display}"`;
   await document.fonts.load(display(100));

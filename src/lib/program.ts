@@ -46,6 +46,36 @@ export const byTime = (a: SessionCard, b: SessionCard) =>
   event.rooms.findIndex((r) => r.id === a.room) -
     event.rooms.findIndex((r) => r.id === b.room);
 
+/**
+ * Sessions that overlap in 1 room stand side by side. Gives each its place
+ * from the left, and how many share the column at that time.
+ */
+export function lanes(sessions: (Span & { id: string; room: string })[]) {
+  const places = new Map<string, { lane: number; of: number }>();
+  for (const room of new Set(sessions.map((s) => s.room))) {
+    const list = sessions
+      .filter((s) => s.room === room)
+      .sort((a, b) => a.startsAt - b.startsAt || b.endsAt - a.endsAt || (a.id < b.id ? -1 : 1));
+    let group: typeof list = [];
+    let ends: number[] = [];
+    const close = () => {
+      for (const s of group) places.get(s.id)!.of = ends.length;
+      group = [];
+      ends = [];
+    };
+    for (const s of list) {
+      if (ends.every((end) => end <= s.startsAt)) close();
+      const free = ends.findIndex((end) => end <= s.startsAt);
+      const lane = free < 0 ? ends.length : free;
+      ends[lane] = s.endsAt;
+      places.set(s.id, { lane, of: 1 });
+      group.push(s);
+    }
+    close();
+  }
+  return places;
+}
+
 /** Chosen sessions that happen at the same time as this one. */
 export const clashesWith = (s: SessionCard, chosen: SessionCard[]) =>
   chosen.filter((c) => c.id !== s.id && overlaps(c, s));

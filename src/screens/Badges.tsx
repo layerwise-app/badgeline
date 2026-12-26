@@ -261,7 +261,7 @@ const Badge = memo(function Badge({
   const full = paper.id === 'a6';
   const mine = sessions.filter((s) => p.sessions.includes(s.id));
   const art = `data:image/svg+xml,${encodeURIComponent(cultureSvg(culture(p.name, mine), event.colors))}`;
-  const box = full ? [w - 17, 52] : [w - 10 - Math.min(34, h * 0.5), h - 23];
+  const box = full ? [w - 17, 47] : [w - 10 - Math.min(34, h * 0.5), h - 23];
   const { lines, size } = fitName(p.badgeName, box[0]!, box[1]!, measure, {
     max: full ? 32 : 24,
     lead: full ? 0.92 : 0.8

@@ -51,6 +51,8 @@ export function Jar({
 
     let w = 0;
     let h = 0;
+    /** Where the foam ends: the line of the scale, so its numbers stay clear. */
+    let wall = 0;
     let shown = calm.matches ? goal.current : Math.max(0, goal.current - 0.75);
     let bubbles: Bubble[] = [];
     let wave: number[] = [];
@@ -80,7 +82,7 @@ export function Jar({
       let y = 0;
       // Bubbles start beside the text, and otherwise from its upper edge.
       for (let i = 0; i < 12; i++) {
-        x = full + Math.random() * (w - full * 2);
+        x = full + Math.random() * (wall - full * 2);
         y = anywhere ? top() + full + Math.random() * (h - top() - full) : h + full;
         const rock = rocks.find((r) => x > r.left - 14 && x < r.right + 14);
         if (!rock || y < rock.top) break;
@@ -103,6 +105,7 @@ export function Jar({
       if (Math.abs(rect.width - w) < 1 && Math.abs(rect.height - h) < 1) return;
       w = rect.width;
       h = rect.height;
+      wall = w - (jar.querySelector<HTMLElement>('.jar-scale')?.offsetWidth ?? 0) - 3;
       view.width = Math.round(w * ratio);
       view.height = Math.round(h * ratio);
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -153,7 +156,6 @@ export function Jar({
         b.x += b.vx * k;
         b.y += b.vy * k;
         if (b.x < b.r) [b.x, b.vx] = [b.r, Math.abs(b.vx) * 0.5];
-        if (b.x > w - b.r) [b.x, b.vx] = [w - b.r, -Math.abs(b.vx) * 0.5];
         if (b.y > h + b.full) b.y = h + b.full;
         // The text is solid: bubbles find their way around it.
         for (const r of rocks) {
@@ -191,6 +193,8 @@ export function Jar({
             b.y += (dy / d) * push * (1 - share);
           }
       for (const b of bubbles) {
+        // After the pushing, so that no bubble is ever drawn past the scale.
+        if (b.x > wall - b.r) [b.x, b.vx] = [wall - b.r, -Math.abs(b.vx) * 0.5];
         const roof = surface(b.x);
         if (b.y - b.r >= roof) continue;
         // It rests under the skin for a while, and then it breaks.

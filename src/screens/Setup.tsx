@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { event } from '~/event.config';
 import { dateAndTime, doorAccessEnds, localDate, longDate } from '~/lib/time';
-import { Head, useDash, useDo, useOp } from './dash';
+import { Confirm, Head, useDash, useDo, useOp } from './dash';
 
 const roleName = { organizer: 'Organizer', door: 'Door' } as Record<string, string>;
 
@@ -94,15 +94,6 @@ export function Setup() {
       <section className='dash-sec'>
         <h2>Data</h2>
         <ul className='setup'>
-          {settings.samples && (
-            <li>
-              <div>
-                <strong>Made-up people</strong>
-                <p>312 sample registrations fill the dashboard. Remove them before your registration opens. Real registrations stay.</p>
-              </div>
-              <Confirm label='Remove them' yes='Yes, remove all sample people' onYes={() => void run(() => call('setup.removeSamples'), 'The sample people are gone.')} />
-            </li>
-          )}
           <li>
             <div>
               <strong>Program from the files</strong>
@@ -140,24 +131,5 @@ function Switch({ on, title, text, onClick }: { on: boolean; title: string; text
         <span>{on ? 'On' : 'Off'}</span>
       </button>
     </li>
-  );
-}
-
-/** Asks 1 time before something that can't be taken back. */
-function Confirm({ label, yes, onYes }: { label: string; yes: string; onYes: () => void }) {
-  const [sure, setSure] = useState(false);
-  return sure ? (
-    <span className='row'>
-      <Button className='btn-small' look='loud' onClick={() => { setSure(false); onYes(); }}>
-        {yes}
-      </Button>
-      <Button className='btn-small' look='plain' onClick={() => setSure(false)}>
-        No
-      </Button>
-    </span>
-  ) : (
-    <Button className='btn-small' look='line' onClick={() => setSure(true)}>
-      {label}
-    </Button>
   );
 }

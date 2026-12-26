@@ -2,7 +2,7 @@ import { Link, useRouterState } from '@tanstack/react-router';
 import { Suspense, type ReactNode } from 'react';
 import { Loading } from '~/components/Loading';
 import { event } from '~/event.config';
-import { useDash } from './dash';
+import { Confirm, useDash, useDo, useOp } from './dash';
 
 const items = [
   { path: '', label: 'Overview' },
@@ -75,8 +75,35 @@ export function DashShell({ children, onSignOut }: { children: ReactNode; onSign
             event. Try everything: nothing is saved or sent.
           </p>
         )}
+        {!demo && (
+          <Suspense fallback={null}>
+            <SampleBar />
+          </Suspense>
+        )}
         <Suspense fallback={<Loading />}>{children}</Suspense>
       </main>
     </div>
+  );
+}
+
+/** Stays on every page of the real dashboard until the made-up people are gone. */
+function SampleBar() {
+  const { call } = useDash();
+  const { run } = useDo();
+  const { people } = useOp('setup.samples');
+  if (!people) return null;
+  const who = `${people} made-up ${people === 1 ? 'person' : 'people'}`;
+  return (
+    <section className='sample-bar on-beet' aria-label='Sample people'>
+      <p>
+        <strong>{who} {people === 1 ? 'is' : 'are'} mixed into this dashboard.</strong> They also count in the total on your home
+        page. Remove them before you open registration. Real registrations stay.
+      </p>
+      <Confirm
+        label='Remove the made-up people'
+        yes={`Yes, remove ${who}`}
+        onYes={() => void run(() => call('setup.removeSamples'), 'The made-up people are gone. Every real registration is still here.')}
+      />
+    </section>
   );
 }

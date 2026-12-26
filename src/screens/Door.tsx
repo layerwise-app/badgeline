@@ -7,6 +7,7 @@ import type { Door } from '~/lib/door-store';
 import { fitName, measureWith } from '~/lib/fit';
 import { dayFor, plural } from '~/lib/labels';
 import { prepareReader, readFrame, readPicture } from '~/lib/scan';
+import { resultLine, scanGate, WELCOME } from '~/lib/scan-gate';
 import { signal, wakeSound } from '~/lib/signal';
 import { clock, localDate, longDate } from '~/lib/time';
 
@@ -176,16 +177,23 @@ function Live({
   const [note, setNote] = useState('');
   const soundOn = useRef(sound);
   useEffect(() => void (soundOn.current = sound), [sound]);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  const show = useCallback((verdict: Verdict) => {
-    signal(verdict.result, soundOn.current);
-    setShown((s) => ({ verdict, n: (s?.n ?? 0) + 1 }));
-    setNote('');
-    clearTimeout(timer.current);
-    // A welcome clears by itself. Anything else stays until someone acts.
-    if (verdict.result === 'welcome') timer.current = setTimeout(() => setShown(null), 2200);
-  }, []);
+  // A welcome clears by itself. Anything else stays until someone taps Next or
+  // the camera reads the next ticket.
+  // oxlint-disable-next-line react/refs -- it is read when a result shows, not here
+  const [line] = useState(() =>
+    resultLine<Verdict>(
+      (verdict) => {
+        if (!verdict) return setShown(null);
+        signal(verdict.result, soundOn.current);
+        setShown((s) => ({ verdict, n: (s?.n ?? 0) + 1 }));
+        setNote('');
+      },
+      (verdict) => (verdict.result === 'welcome' ? WELCOME : null)
+    )
+  );
+  useEffect(() => () => line.stop(), [line]);
+  const show = line.add;
+  // Every scan is checked and stored at once, also while a result is open.
   const scan = useCallback((text: string) => show(door.scan(text)), [door, show]);
 
   // Send what waits and hear from the other doors.
@@ -199,7 +207,6 @@ function Live({
     return () => {
       clearInterval(often);
       clearInterval(seldom);
-      clearTimeout(timer.current);
       window.removeEventListener('online', send);
       void lock?.then((l) => l?.release());
     };
@@ -216,9 +223,9 @@ function Live({
   const found = findByName(list.people, query).slice(0, 12);
   const day = listDay(list.list);
   const today = localDate(Date.now());
-  const undo = () => {
-    const person = door.undo();
-    setShown(null);
+  const undo = (id?: string) => {
+    const person = door.undo(id);
+    if (shown) line.next();
     if (person) setNote(`${person.name} is out again.`);
   };
 
@@ -314,7 +321,7 @@ function Live({
             <span>
               Last in: <strong>{last.name}</strong>
             </span>
-            <Button look='line' onClick={undo}>
+            <Button look='line' onClick={() => undo()}>
               Undo
             </Button>
           </p>
@@ -330,8 +337,8 @@ function Live({
         <Result
           key={shown.n}
           verdict={shown.verdict}
-          onClose={() => setShown(null)}
-          onUndo={shown.verdict.result === 'welcome' ? undo : undefined}
+          onClose={line.next}
+          onUndo={shown.verdict.result === 'welcome' ? () => undo((shown.verdict as { person: DoorPerson }).person.id) : undefined}
         />
       )}
     </main>
@@ -406,19 +413,12 @@ function Camera({ onCode }: { onCode: (text: string) => void }) {
   useEffect(() => {
     let stream: MediaStream | undefined;
     let stopped = false;
-    // A code counts once for as long as it stays in view.
-    let seen = '';
-    let seenAt = 0;
+    const fresh = scanGate();
     const loop = async () => {
       if (stopped || !video.current) return;
       const text = await readFrame(video.current).catch(() => '');
-      const now = performance.now();
       if (stopped) return;
-      if (text) {
-        if (text !== seen || now - seenAt > 1500) handler.current(text);
-        seen = text;
-        seenAt = now;
-      }
+      if (text && fresh(text, performance.now())) handler.current(text);
       setTimeout(() => void loop(), 80);
     };
     void (async () => {

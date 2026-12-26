@@ -27,7 +27,7 @@ const text = (v: unknown, max = 80) =>
 export const Route = createFileRoute('/_site/program')({
   validateSearch: (s: Record<string, unknown>): ProgramSearch => ({
     day: event.days.some((d) => d.date === s.day) ? text(s.day) : undefined,
-    stage: stageRooms.some((r) => r.id === s.stage) ? text(s.stage) : undefined,
+    stage: event.rooms.some((r) => r.id === s.stage) ? text(s.stage) : undefined,
     topic: topics.some((t) => t.id === s.topic) ? text(s.topic) : undefined,
     level: levels.some((l) => l.id === s.level) ? text(s.level) : undefined,
     q: text(s.q)
@@ -52,7 +52,8 @@ function ProgramPage() {
   const live = phaseAt(now) === 'during';
   const today = live ? dayFor(now).date : event.days[0]!.date;
   const day = search.day ?? today;
-  const stage = search.stage ?? stageRooms[0]!.id;
+  const stages = stageRooms(data.sessions);
+  const stage = (stages.find((r) => r.id === search.stage) ?? stages[0]!).id;
   const [query, setQuery] = useState(search.q ?? '');
   const active = !!(search.topic || search.level || search.q);
   const found = data.sessions.filter((s) => s.kind !== 'break' && matches(s, search));
@@ -104,7 +105,7 @@ function ProgramPage() {
           ))}
         </div>
         <div className='filters-stage'>
-          {stageRooms.map((r) => (
+          {stages.map((r) => (
             <Link
               key={r.id}
               to='/program'

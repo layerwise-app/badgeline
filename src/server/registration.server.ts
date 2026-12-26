@@ -64,6 +64,13 @@ function insertPerson(
       ${JSON.stringify(p.diet)}, ${p.dietNote}, ${JSON.stringify(p.access)}, ${p.accessNote}, ${p.notes ?? ''}, ${p.source}, ${now}, ${now}`);
 }
 
+/**
+ * Made-up people never stand in the way of a real one. Without this, somebody
+ * who uses the same address would get a copy of a sample ticket.
+ */
+export const freeSampleAddress = (address: string) =>
+  db.run(sql`update registration set email = null where email = ${address} and sample = 1`);
+
 const liveWithEmail = (address: string) =>
   sql`(select e.id from registration e where e.email = ${address} and e.status <> 'canceled' and e.shadow_of is null)`;
 
@@ -80,6 +87,7 @@ async function savePeople(people: NewPerson[], sessions: string[]) {
     const id = crypto.randomUUID();
     ids.push(id);
     await db.batch([
+      freeSampleAddress(p.email),
       insertPerson(p, id, groupId, now, null),
       ...sessions.map((s) => insertChoice(id, s, now))
     ]);
@@ -229,6 +237,7 @@ export async function addPeople(
   for (const p of people) {
     const id = crypto.randomUUID();
     await db.batch([
+      freeSampleAddress(p.email),
       insertPerson(
         { ...p, contactEmail: p.email, source },
         id,
@@ -332,6 +341,7 @@ export async function getGroup(groupId: string) {
   if (!isToken(groupId)) return null;
   const rows = await db
     .select({
+      id: registration.id,
       name: registration.name,
       token: registration.token,
       status: registration.status
@@ -339,7 +349,17 @@ export async function getGroup(groupId: string) {
     .from(registration)
     .where(eq(registration.groupId, groupId))
     .orderBy(registration.seq);
-  return rows.length ? rows : null;
+  if (!rows.length) return null;
+  // The drawings need the sessions, to be the same as on the tickets.
+  const picks = await db
+    .select({ person: choice.registrationId, id: programSession.id, topic: programSession.topic })
+    .from(choice)
+    .innerJoin(programSession, eq(programSession.id, choice.sessionId))
+    .where(inArray(choice.registrationId, rows.map((r) => r.id)));
+  return rows.map(({ id, ...r }) => ({
+    ...r,
+    sessions: picks.filter((p) => p.person === id).map((p) => ({ id: p.id, topic: p.topic }))
+  }));
 }
 
 /**
